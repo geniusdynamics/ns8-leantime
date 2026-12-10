@@ -18,7 +18,7 @@ reponame="leantime"
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
 # renovate: datasource=docker packageName=docker.io/leantime/leantime
-leantime_version=3.1.4
+leantime_version=3.17.0
 # Create a new empty container image
 container=$(buildah from scratch)
 
