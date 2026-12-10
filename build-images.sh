@@ -43,7 +43,7 @@ buildah add "${container}" ui/dist /ui
 # Select you image(s) with the label org.nethserver.images
 # ghcr.io/xxxxx is the GitHub container registry or your own registry or docker.io for Docker Hub
 # The image tag is set to latest by default, but can be overridden with the IMAGETAG environment variable
-# --label="org.nethserver.images=library/mariadb:13.1.2 docker.io/roundcube/roundcubemail:1.6.4-apache"
+# --label="org.nethserver.images=docker.io/mariadb:13.1.2 docker.io/roundcube/roundcubemail:1.6.4-apache"
 # rootfull=0 === rootless container
 # tcp-ports-demand=1 number of tcp Port to reserve , 1 is the minimum, can be udp or tcp
 buildah config --entrypoint=/ \
@@ -51,7 +51,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.0.0" \
-    --label="org.nethserver.images=library/mariadb:13.1.2 docker.io/leantime/leantime:${leantime_version}" \
+    --label="org.nethserver.images=docker.io/mariadb:13.1.2 docker.io/leantime/leantime:${leantime_version}" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
